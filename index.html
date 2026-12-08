@@ -798,8 +798,8 @@ function renderWelcome(){
       <p class="note" style="margin:0">旅行を左にスライドすると「削除」が出ます。2回押すと、その旅行の旅程・費用・持ち物・メモがすべて消えます。元には戻せません。</p>
       <button class="btn sec" data-act="newtrip">＋ 新しい旅行をつくる</button>
       <div class="panel" style="padding:12px 14px;display:grid;gap:8px"><div class="grp" style="margin:0">データの保存・受け渡し</div>
-        <p class="hint">「書き出す・送る」からLINEなどで家族に送り、相手が「読み込む」と同じ旅行が入ります。機種変更前のバックアップにも使えます。</p>
-        <div class="btns"><button class="btn sec" data-act="export">データを書き出す・送る</button><label class="btn sec" for="impFile">データを読み込む</label></div><input type="file" id="impFile" class="vh" accept=".json,application/json"></div>
+        <p class="hint">「書き出す・送る」からLINEなどで家族に送り、相手が「読み込む」を押すと同じ旅行が入ります。機種変更前のバックアップにも使えます。</p>
+        <div class="btns"><button class="btn sec" data-act="export">書き出す・送る</button><label class="btn sec" for="impFile">読み込む</label></div><input type="file" id="impFile" class="vh" accept=".json,application/json"></div>
     </div>`;
     return;
   }
@@ -808,9 +808,9 @@ function renderWelcome(){
     <p>行き先と日程、一緒に行く家族（1〜3家族）とメンバーの名前を入れると、日ごとの旅程・行きたい場所・費用・持ち物リストを、みんなで共有しながら使えます。</p>
     <button class="btn pri" data-act="newtrip">＋ 新しい旅行をつくる</button>
     <div class="panel" style="padding:12px 14px;display:grid;gap:8px"><div class="grp" style="margin:0">データの保存・受け渡し</div>
-        <p class="hint">「書き出す・送る」からLINEなどで家族に送り、相手が「読み込む」と同じ旅行が入ります。機種変更前のバックアップにも使えます。</p>
-        <div class="btns"><button class="btn sec" data-act="export">データを書き出す・送る</button><label class="btn sec" for="impFile">データを読み込む</label></div><input type="file" id="impFile" class="vh" accept=".json,application/json"></div>
-    <p class="note">${mode==='shared'?'作った旅行は、このページを開いた人みんなで共有されます。':'データはこのスマホ（ブラウザ）の中に保存されます。下の「データを書き出す」で、バックアップや家族への受け渡しができます。'}</p>
+        <p class="hint">「書き出す・送る」からLINEなどで家族に送り、相手が「読み込む」を押すと同じ旅行が入ります。機種変更前のバックアップにも使えます。</p>
+        <div class="btns"><button class="btn sec" data-act="export">書き出す・送る</button><label class="btn sec" for="impFile">読み込む</label></div><input type="file" id="impFile" class="vh" accept=".json,application/json"></div>
+    <p class="note">${mode==='shared'?'作った旅行は、このページを開いた人みんなで共有されます。':'データはこのスマホの中だけに保存されます。上の「書き出す・送る」で、バックアップや家族への受け渡しができます。'}</p>
   </div>`;
 }
 
@@ -1229,7 +1229,7 @@ function drawTripForm(focus){
       <span class="lab">メンバー</span>
       ${f.members.map((m,j)=>`<div class="mem"><input id="mn-${i}-${j}" class="tx-in" maxlength="16" autocomplete="off" value="${esc(m.name)}" placeholder="名前" aria-label="${i+1}つめの家族 ${j+1}人目の名前">${f.members.length>1?`<button type="button" class="xbtn" data-rmmem="${i}-${j}" aria-label="${j+1}人目を外す">×</button>`:''}</div>`).join('')}
       <button type="button" class="mini" style="justify-self:start;margin:0;background:var(--tint)" data-addmem="${i}">＋ メンバーを追加</button></div>`).join('')}
-    <p class="hint">データはこの端末に保存されます。家族と共有するときは、トップ画面の「データを書き出す」を使ってください。</p>
+    <p class="hint">データはこのスマホの中だけに保存されます。家族と共有するときは、トップ画面の「書き出す・送る」を使ってください。</p>
     <p class="hint">家族を減らしたり、メンバーを外したりすると、その人や家族に付いていた持ち物チェックや支出は表示されなくなります。</p>
     <p class="err" id="fErr" hidden></p>
     <div class="btns"><button type="button" class="btn sec" data-act="close">やめる</button><button type="submit" class="btn pri">${draft.id?'保存する':'この旅行をつくる'}</button></div>
@@ -1316,7 +1316,7 @@ async function exportData(){
   try{
     const file=new File([blob], name, {type:'application/json'});
     if(navigator.canShare && navigator.canShare({files:[file]})){
-      await navigator.share({files:[file], title:'旅のしおりデータ', text:'Japan Journeyの旅行データです。アプリのトップ画面「データを読み込む」から開いてください。'});
+      await navigator.share({files:[file], title:'旅のしおりデータ', text:'Japan Journeyの旅行データです。アプリのトップ画面「読み込む」から開いてください。'});
       toast('データを送りました'); return;
     }
   }catch(err){ if(err && err.name==='AbortError') return; }
