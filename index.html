@@ -65,6 +65,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .brand::before{content:"‹";font-family:var(--f-body);font-style:normal;font-size:20px;line-height:1}
 .hbtns{display:flex;gap:6px}
 .hbtn{border:0;background:rgba(255,255,255,.9);color:#1E2423;font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer}
+.homebtn{display:inline-flex;align-items:center;gap:5px;padding-left:9px;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.homebtn svg{width:15px;height:15px;flex:0 0 auto}
 .hero-in{position:absolute;left:var(--gut-l);right:var(--gut-r);bottom:16px;display:grid;gap:3px;text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .eyebrow{font-size:11px;letter-spacing:.24em;opacity:.9;font-variant-numeric:tabular-nums}
 .hero h1{margin:0;font-family:var(--f-en);font-style:italic;font-weight:500;font-size:42px;line-height:1.02;letter-spacing:.01em;overflow-wrap:anywhere}
@@ -655,7 +657,7 @@ function renderHero(){
   const ds=dates(); const d=ds[dayIdx]; const day=(d&&cur.days[d])||{};
   const range = t.start ? `${t.start.replace(/-/g,'.')} — ${(t.end||t.start).slice(5).replace('-','.')}` : '';
   const stay = view==='day' ? (day.stay ? '泊：'+day.stay : '') : '';
-  $('#hero').innerHTML = sceneSVG(t.scene, tid) + `<div class="hero-top"><button class="brand" data-act="home" aria-label="トップ画面に戻る">Japan Journey</button>
+  $('#hero').innerHTML = sceneSVG(t.scene, tid) + `<div class="hero-top"><button class="hbtn homebtn" data-act="home" aria-label="トップ画面に戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg>ホーム</button>
     <span class="hbtns"><button class="hbtn" data-act="trips">旅行を切り替え</button><button class="hbtn" data-act="edittrip">設定</button></span></div>
     <div class="hero-in"><span class="eyebrow">${esc(range)}　${esc(nightsLabel(t))}</span>
     ${t.en?`<h1>${esc(t.en)}</h1><span class="sub">${esc(t.name)}${t.dest?'　/　'+esc(t.dest):''}</span>`:`<h1 class="jp">${esc(t.name)}</h1>${t.dest?`<span class="sub">${esc(t.dest)}</span>`:''}`}
